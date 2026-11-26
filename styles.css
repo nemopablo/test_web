@@ -435,3 +435,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .contact-list li { padding: 14px 16px; }
   .contact-list span { flex-basis: 100%; font-size: 0.9rem; }
 }
+
+/* Phones: keep the price and call buttons in the first screen */
+@media (max-width: 600px) {
+  .hero-eyebrow { display: none; }
+}
