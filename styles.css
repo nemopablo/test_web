@@ -134,6 +134,29 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 }
 .service-note { margin: 28px 0 0; color: var(--muted); }
 
+/* Prices */
+.prices {
+  margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  padding: 28px 30px;
+}
+.prices h3 { font-size: 1.35rem; font-weight: 800; margin: 0; }
+.prices h3::after {
+  content: ""; display: block; width: 56px; height: 4px; margin-top: 12px;
+  border-radius: 2px; background: var(--accent);
+}
+.price-list { list-style: none; padding: 0; margin: 18px 0 0; }
+.price-list li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 14px 0; border-bottom: 1px solid var(--line);
+}
+.price-name { font-weight: 700; }
+.price-name small { display: block; font-weight: 400; font-size: 0.92rem; color: var(--muted); margin-top: 2px; }
+.price-value { font-weight: 800; font-size: 1.2rem; color: var(--accent); white-space: nowrap; }
+.price-note { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
+@media (max-width: 600px) {
+  .prices { padding: 22px 18px; }
+}
+
 /* Hover: blocks grow slightly */
 .card, .service-group, .stats li, .areas li {
   transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
