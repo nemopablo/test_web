@@ -8,6 +8,24 @@
     }
   }
 
+  // Phone menu: the button in the header opens and closes the navigation.
+  var header = document.querySelector('.site-header');
+  var menuButton = document.querySelector('.menu-toggle');
+  if (header && menuButton) {
+    var setMenu = function (open) {
+      header.classList.toggle('menu-open', open);
+      document.body.classList.toggle('menu-is-open', open);
+      menuButton.setAttribute('aria-expanded', open ? 'true' : 'false');
+      menuButton.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    menuButton.addEventListener('click', function () { setMenu(!header.classList.contains('menu-open')); });
+    header.querySelectorAll('.nav a').forEach(function (link) {
+      link.addEventListener('click', function () { setMenu(false); });
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
+    document.addEventListener('click', function (e) { if (!header.contains(e.target)) setMenu(false); });
+  }
+
   // ---- Tracking settings: fill these in before launching ads ----
   var GA_ID = '';                 // Google Analytics 4, e.g. 'G-XXXXXXXXXX'
   var ADS_ID = 'AW-18540395911';              // Google Ads, e.g. 'AW-123456789'
