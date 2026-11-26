@@ -425,3 +425,13 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .contact-list li:last-child { border-bottom: 0; }
 .contact-list span { flex: 0 0 130px; color: var(--muted); font-weight: 400; }
 .contact-list a { color: var(--accent); overflow-wrap: anywhere; }
+.back-link { display: block; width: fit-content; margin-bottom: 18px; color: var(--accent); font-weight: 700; text-decoration: none; padding: 6px 0; }
+.back-link:hover { text-decoration: underline; }
+.page-back { padding-top: 36px; padding-bottom: 48px; text-align: center; }
+@media (max-width: 800px) {
+  .page-hero { padding-top: 28px; padding-bottom: 32px; }
+  .page-back { padding-top: 28px; padding-bottom: 40px; }
+  .page-back .btn { width: 100%; }
+  .contact-list li { padding: 14px 16px; }
+  .contact-list span { flex-basis: 100%; font-size: 0.9rem; }
+}
