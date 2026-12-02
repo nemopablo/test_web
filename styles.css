@@ -8,6 +8,7 @@
   --accent: #2c6e70;
   --accent-ink: #ffffff;
   --green: #23804c;
+  --green-text: #1d6b40;
   --radius: 6px;
 }
 
@@ -567,3 +568,64 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .contact-list a { display: inline-block; padding: 8px 0; }
 .contact-list .contact-extra { flex-basis: 100%; }
 .contact-list small.contact-extra { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-top: -4px; }
+
+/* How it works */
+.steps { padding: 52px 0; }
+.steps-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(3, 1fr); }
+.steps-list li {
+  display: flex; gap: 14px; align-items: flex-start;
+  padding: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+}
+.step-num {
+  flex: 0 0 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-weight: 800;
+}
+.steps-list h3 { margin: 6px 0 4px; font-size: 1.05rem; }
+.steps-list p { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.45; }
+@media (max-width: 800px) {
+  .steps { padding: 36px 0; }
+  .steps-list { grid-template-columns: 1fr; gap: 10px; }
+  .steps-list li { padding: 14px 16px; }
+}
+
+/* One main action on phones: big call button, WhatsApp second */
+@media (max-width: 600px) {
+  .hero .cta-row, .page-hero .cta-row { flex-direction: column; gap: 10px; }
+  .hero .cta-row .btn, .page-hero .cta-row .btn { flex: none; width: 100%; }
+  .hero .cta-row .btn-primary, .page-hero .cta-row .btn-primary { padding: 17px 14px; }
+  .hero .btn-text, .page-hero .btn-text { flex-direction: row; align-items: baseline; gap: 8px; }
+  .hero .btn-label, .page-hero .btn-label { display: inline; }
+  .hero .btn-num, .page-hero .btn-num { font-size: 1.1rem; }
+  .hero .cta-row .btn-whatsapp, .page-hero .cta-row .btn-whatsapp {
+    background: transparent; color: var(--green-text); border: 2px solid var(--green-text); padding: 11px 14px;
+  }
+}
+@media (max-width: 800px) {
+  .mobile-bar { grid-template-columns: 1.7fr 1fr; }
+  .mobile-bar .btn-whatsapp { font-size: 0.85rem; letter-spacing: 0.02em; }
+}
+
+/* Review cards: source mark */
+.review figcaption { display: flex; align-items: center; gap: 8px; }
+.g-badge {
+  flex: 0 0 22px; height: 22px; display: grid; place-items: center; border-radius: 50%;
+  background: #fff; border: 1px solid var(--line); color: #4285f4;
+  font: 800 0.75rem/1 Arial, sans-serif;
+}
+@media (max-width: 600px) {
+  .review blockquote { font-size: 1.05rem; }
+}
+
+/* Areas: on phones a neat 3-column grid; collapsed to 8 towns plus a "+N more" tile */
+.areas-more { display: none; }
+@media (max-width: 800px) {
+  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .areas li { display: flex; align-items: center; justify-content: center; padding: 9px 4px; text-align: center; font-size: 0.88rem; line-height: 1.25; }
+  .areas.is-collapsed li:nth-child(n+9):not(.areas-more) { display: none; }
+  .areas li.areas-more { display: block; padding: 0; border: 0; background: none; }
+  .areas-toggle {
+    width: 100%; height: 100%; min-height: 40px; padding: 9px 4px;
+    background: transparent; color: var(--accent); border: 1px solid var(--accent); border-radius: var(--radius);
+    font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
+  }
+}

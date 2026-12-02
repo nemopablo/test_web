@@ -39,6 +39,31 @@
   var year = document.getElementById('year');
   if (year) year.textContent = new Date().getFullYear();
 
+  // Areas: on phones show the main towns first, with a button for the rest.
+  document.querySelectorAll('.areas[data-collapse]').forEach(function (list) {
+    var total = list.children.length;
+    var show = parseInt(list.getAttribute('data-collapse'), 10) || 8;
+    if (total <= show) return;
+    list.classList.add('is-collapsed');
+    var more = total - show;
+    var item = document.createElement('li');
+    item.className = 'areas-more';
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'areas-toggle';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-label', 'Show all ' + total + ' areas');
+    btn.textContent = '+' + more + ' more';
+    btn.addEventListener('click', function () {
+      var open = !list.classList.toggle('is-collapsed');
+      btn.setAttribute('aria-expanded', String(open));
+      btn.setAttribute('aria-label', open ? 'Show fewer areas' : 'Show all ' + total + ' areas');
+      btn.textContent = open ? 'Show fewer' : '+' + more + ' more';
+    });
+    item.appendChild(btn);
+    list.appendChild(item);
+  });
+
   // Sliders (reviews, recent jobs): arrows move one card, dots show where you are.
   document.querySelectorAll('[data-slider]').forEach(function (box) {
     var track = box.querySelector('[data-slider-track]');
