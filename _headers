@@ -3,3 +3,6 @@ https://locksmith24hr.pages.dev/*
 
 /DESIGN.md
   X-Robots-Tag: noindex
+
+/llms.txt
+  X-Robots-Tag: noindex
