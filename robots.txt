@@ -1,4 +1,9 @@
+# Content signals (contentsignals.org):
+# search = show our pages in search results
+# ai-input = let AI tools use our pages to answer questions
+# ai-train = let AI models learn from our pages
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 
 Sitemap: https://londonlocksmith24hr.co.uk/sitemap.xml
