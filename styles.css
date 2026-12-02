@@ -691,7 +691,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .th-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 8px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 14px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 800; }
 .th-wa .icon { flex: none; width: 21px; height: 21px; }
 .th-call:focus-visible, .th-wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.th-trust .rating { margin: -9px 0 -3px; padding: 9px 0; }
+.th-trust .rating { margin: 0 0 6px; padding: 0; }
 .th-trust .badges { gap: 4px 18px; }
 .th-trust .badges li { font-size: 0.92rem; }
 .th-trust .badges a { display: inline-block; margin: -10px 0; padding: 10px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
@@ -735,3 +735,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 @media (prefers-reduced-motion: reduce) {
   .mobile-bar { transition: none !important; }
 }
+
+/* About: the UKLA-trained link opens the whole "Who we are" section */
+#ukla { scroll-margin-top: 16px; }
