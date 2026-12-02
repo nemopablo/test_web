@@ -555,3 +555,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .hero .btn-num { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.02em; opacity: 1; }
   .hero .cta-row .btn { padding-top: 15px; padding-bottom: 15px; }
 }
+
+/* About and Contact: same phone-first call button, bigger links */
+@media (max-width: 600px) {
+  .page-hero .btn-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+  .page-hero .btn-label { display: none; }
+  .page-hero .btn-num { display: block; font-size: 1.02rem; font-weight: 800; letter-spacing: 0.02em; }
+}
+.page-hero .hero-price { margin-top: 18px; }
+.page-hero .rating { margin-top: 4px; }
+.contact-list a { display: inline-block; padding: 8px 0; }
+.contact-list .contact-extra { flex-basis: 100%; }
+.contact-list small.contact-extra { color: var(--muted); font-weight: 400; font-size: 0.85rem; margin-top: -4px; }
