@@ -270,3 +270,14 @@
     notice.hidden = false;
   });
 })();
+
+// Phones: show the sticky Call/WhatsApp bar only after the key tag's call block scrolls off screen
+(function () {
+  var root = document.documentElement;
+  var call = document.querySelector('.th-call');
+  if (!call) return;
+  if (!('IntersectionObserver' in window)) { root.classList.add('bar-on'); return; }
+  new IntersectionObserver(function (entries) {
+    root.classList.toggle('bar-on', !entries[0].isIntersecting);
+  }).observe(call);
+})();

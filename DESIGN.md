@@ -37,14 +37,14 @@ Rules:
 | Use | Size | Weight | Notes |
 |---|---|---|---|
 | H1 (home) | 1.9rem on phones; clamp(2.6rem, 4.4vw, 3.6rem) on desktop | 900 | Sentence case, ink |
-| H1 (About, Contact) | clamp(2.4rem, 7vw, 4.4rem); 2rem on phones | 900 | UPPERCASE |
+| H1 (other pages) | clamp(2rem, 5vw, 3rem) | 900 | Sentence case, ink |
 | H2 (section) | clamp(1.7rem, 4vw, 2.4rem) | 800 | 56 by 4px teal bar underneath |
 | H3 (card) | 1.15rem; 1.05rem in steps | 700 | |
 | Lead | 1.2rem; about 1.02rem in hero on phones | 400 | muted |
 | Buttons | 0.95rem | 800 | UPPERCASE, letter spacing 0.04em |
 | Small print | 0.85 to 0.95rem | 400 to 600 | captions, notes, footer |
 
-Copy rules: British English, sentence case (only the first word capitalised) except the About and Contact H1, buttons and the eyebrow labels. Prices: we give a rough price on the phone (or from a WhatsApp photo) and the final price on the spot, before any work starts. Never promise an exact price by phone or photo. Phone number shown as **07900 530188**; `+44 7900 530188` only for visitors from abroad (Contact, footer). Prices: "from £70" for lockouts and lock changes. No customer or locksmith names, no invented numbers or promises.
+Copy rules: British English, sentence case (only the first word capitalised) everywhere, headings included, except buttons and the eyebrow labels. Prices: we give a rough price on the phone (or from a WhatsApp photo) and the final price on the spot, before any work starts. Never promise an exact price by phone or photo. Phone number shown as **07900 530188**; `+44 7900 530188` only for visitors from abroad (Contact, footer). Prices: "from £70" for lockouts and lock changes. No customer or locksmith names, no invented numbers or promises.
 
 ## Spacing and layout
 
@@ -52,7 +52,9 @@ Copy rules: British English, sentence case (only the first word capitalised) exc
 - Section padding: 72px (desktop), 52px (phones); "How it works" 52/36px.
 - Gaps: 8 to 10px (chips, stacked buttons), 14 to 16px (card grids), 20px (review track), 36px under section intros (24px on phones).
 - Sections alternate `--bg` and `--bg-alt` so each block reads as separate.
-- Phones (600px and below): on the home page the first screen (390 by 800) must show, above the sticky bar, the heading, the lead, the whole key tag (prices, number, WhatsApp), the Google rating and the "UKLA-trained, 10+ years" line. On other pages: the heading, the price line and the call button.
+- Phones (600px and below): on the home page the first screen must show the heading, the lead, the whole key tag (prices, number, WhatsApp) and the Google rating; the "UKLA-trained, 10+ years" line too where it fits. On Contact: the heading, the lead and the whole key tag (the eyebrow is hidden on phones to make room). On other pages: the heading and the call button.
+- Test the first screen at the visible browser sizes of real phones, not the full screen size: iPhone SE 375 by 550, iPhone mini 375 by 635, iPhone 12 to 14 390 by 700, iPhone 15/16 Pro 393 by 710, Pro Max 428 by 780 and 440 by 810, Galaxy S 360 by 660, Pixel 412 by 780.
+- Short screens (660px tall or less): the lead is hidden and the H1 is smaller, so prices, the number and WhatsApp still fit. Narrow screens (374px or less): the WhatsApp line in the tag uses a slightly smaller font so it stays on one row.
 
 ## Shape and depth
 
@@ -62,11 +64,11 @@ Copy rules: British English, sentence case (only the first word capitalised) exc
 
 ## Components
 
-- **Key tag (home hero):** teal card shaped like a key tag (grey ring and a hole at the top). Inside: two price rows with dashed dividers (Lockouts from £70; Lock changes from £70, "New cylinder included"), the line "Rough price on the phone. Final price on the spot, before any work starts.", a white call block ("Call now, day or night" over the number at about 36px, teal), and an outline WhatsApp link that opens WhatsApp with a ready message. Under the tag: Google rating, then "UKLA-trained" (link to /about#ukla) and "10+ years' experience". Keep it simple: no tabs, pickers or extra choices.
+- **Key tag (Home and Contact heroes):** teal card shaped like a key tag (grey ring and a hole at the top). Inside: two price rows with dashed dividers (Lockouts from £70; Lock changes from £70, "New cylinder included"), the line "Rough price on the phone. Final price on the spot, before any work starts.", a white call block ("Call now, day or night" over the number at about 36px, teal), and an outline WhatsApp link that opens WhatsApp with a ready message. Under the tag: Google rating, then "UKLA-trained" (link to /about#ukla) and "10+ years' experience". Keep it simple: no tabs, pickers or extra choices.
 - **"Check these first" (home, after the hero):** four short safety tips in white cards with a teal left border; the first ("Someone vulnerable inside? … call 999 first") has a red (`--warning`) border.
 - **Call button (primary):** teal, white text, phone icon. On phones it is full width and shows "Call Now 07900 530188"; in the sticky bar "CALL NOW" over the number.
 - **WhatsApp button:** green with white text in the sticky bar and on desktop; on phones in the hero it is the second action, an outline in `--green-text`.
-- **Sticky bar (phones):** always visible at the bottom, call about 63%, WhatsApp about 37%.
+- **Sticky bar (phones):** call about 63%, WhatsApp about 37%. On pages with the key tag (Home, Contact) it is hidden while the tag's call block is on screen and slides up (0.3s; instantly with reduced motion) once that block scrolls away. On other pages it is always visible.
 - **Outline button:** transparent, `--ink` text, thin border, for quiet actions ("Read all reviews on Google").
 - **Light button:** white on teal, only inside the teal call band.
 - **Price line / price block:** white panel, teal left border, prices in teal bold.
@@ -82,4 +84,4 @@ Copy rules: British English, sentence case (only the first word capitalised) exc
 
 - Real photos of our own jobs only (no stock photos of people, no cartoons). Photos 800 by 1000, under about 100 KB, lazy loaded.
 - Icons: simple line icons (2.2 stroke, round ends), same style as the phone and WhatsApp icons. No emoji as icons.
-- About and Contact page heroes: the keys photo under a pale wash. The home hero has no photo (the key tag is the image). A real photo of the team at work or the van can be added later.
+- No hero photos at the moment: page heroes are plain `--bg`, and the key tag is the main image on Home and Contact. A real photo of the team at work or the van can be added later.
