@@ -510,3 +510,48 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 @media (max-width: 800px) {
   .site-header.menu-open .nav > a[aria-current="page"] { background: var(--bg-alt); color: var(--accent); }
 }
+
+/* Review fixes, Dec 2026 */
+/* 1. Compact cookie notice */
+.cookie-notice { font-size: 0.85rem; line-height: 1.4; padding: 12px 16px; gap: 12px; }
+.cookie-actions .btn { min-height: 40px; }
+@media (min-width: 801px) {
+  .cookie-notice { left: auto; right: 20px; bottom: 20px; max-width: 460px; margin: 0; }
+}
+@media (max-width: 800px) {
+  .cookie-notice { left: 10px; right: 10px; bottom: 84px; padding: 10px 12px; gap: 8px; }
+}
+/* 2. Phones: price and call buttons in the first screen */
+@media (max-width: 600px) {
+  .hero { padding: 28px 0 36px; }
+  .hero h1 { font-size: 2rem; margin-bottom: 0.4em; }
+  .hero .lead { font-size: 1.02rem; margin-bottom: 14px; }
+  .hero-phone { display: none; }
+  .hero .cta-row { margin: 16px 0 22px; }
+}
+/* 5. Bigger tap areas on phones */
+@media (max-width: 800px) {
+  .site-footer li { margin-bottom: 0; }
+  .site-footer li a { display: inline-block; padding: 9px 0; }
+  .legal-links { gap: 0 20px; }
+  .legal-links a { display: inline-block; padding: 10px 0; }
+  .service-note a { display: inline-block; padding: 10px 0; margin: -10px 0; }
+}
+/* Phones: phone number inside the hero call button */
+.btn-num { display: none; }
+@media (max-width: 600px) {
+  .hero .btn-text { display: flex; flex-direction: column; align-items: flex-start; line-height: 1.15; }
+  .hero .btn-num { display: block; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.03em; opacity: 0.95; }
+  .hero .cta-row .btn { padding-top: 11px; padding-bottom: 11px; }
+}
+@media (max-width: 800px) {
+  .mobile-bar .btn-text { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
+  .mobile-bar .btn-num { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; opacity: 0.95; }
+  .mobile-bar .btn { padding-top: 9px; padding-bottom: 9px; }
+}
+/* Phones: the hero call button shows just the number */
+@media (max-width: 600px) {
+  .hero .btn-label { display: none; }
+  .hero .btn-num { font-size: 1.02rem; font-weight: 800; letter-spacing: 0.02em; opacity: 1; }
+  .hero .cta-row .btn { padding-top: 15px; padding-bottom: 15px; }
+}
