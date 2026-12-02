@@ -629,3 +629,35 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
     font: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer;
   }
 }
+
+/* Services as tiles: six main services, the full list folds away */
+.service-tiles { list-style: none; margin: 0 0 18px; padding: 0; display: grid; gap: 14px; grid-template-columns: repeat(3, 1fr); }
+.service-tiles li { padding: 20px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; }
+.tile-icon {
+  width: 30px; height: 30px; margin-bottom: 10px;
+  fill: none; stroke: var(--accent); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round;
+}
+.service-tiles h3 { margin: 0 0 4px; font-size: 1.08rem; }
+.service-tiles p { margin: 0; color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+.services-all { margin: 0 0 28px; }
+.services-all summary {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 10px 0;
+  color: var(--accent); font-weight: 700; cursor: pointer; list-style: none;
+}
+.services-all summary::-webkit-details-marker { display: none; }
+.services-all summary::after { content: "+"; font-size: 1.3rem; line-height: 1; }
+.services-all[open] summary::after { content: "\2212"; }
+.services-all .service-groups { margin-top: 12px; }
+@media (max-width: 800px) {
+  .service-tiles { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .service-tiles li { padding: 14px; }
+  .tile-icon { width: 26px; height: 26px; margin-bottom: 6px; }
+  .service-tiles h3 { font-size: 0.98rem; }
+  .service-tiles p { font-size: 0.84rem; }
+}
+/* Phones: footer without the repeated services list */
+@media (max-width: 600px) {
+  .footer-grid > div:nth-child(2) { display: none; }
+  .site-footer { padding-top: 36px; }
+  .footer-grid { gap: 20px; }
+}
