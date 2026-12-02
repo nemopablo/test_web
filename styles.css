@@ -9,6 +9,7 @@
   --accent-ink: #ffffff;
   --green: #23804c;
   --green-text: #1d6b40;
+  --warning: #b4232a;
   --radius: 6px;
 }
 
@@ -660,4 +661,44 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .footer-grid > div:nth-child(2) { display: none; }
   .site-footer { padding-top: 36px; }
   .footer-grid { gap: 20px; }
+}
+
+/* Home hero: key tag with prices, the big number and WhatsApp (Dec 2026) */
+.th-hero { padding: 18px 0 20px; background: var(--bg); }
+.th-h1 { margin: 0 0 8px; font-size: 1.9rem; font-weight: 900; line-height: 1.08; letter-spacing: -0.02em; text-transform: none; color: var(--ink); overflow-wrap: break-word; hyphens: auto; }
+.th-lead { margin: 0; font-size: 1rem; line-height: 1.5; color: var(--muted); }
+.th-tag { position: relative; margin: 34px 0 12px; padding: 30px 16px 14px; background: var(--accent); color: var(--accent-ink); border-radius: 22px; box-shadow: 0 16px 32px rgba(31, 82, 84, 0.25); }
+.th-tag::before { content: ""; position: absolute; top: -26px; left: 50%; width: 40px; height: 40px; margin-left: -20px; border: 3px solid #a7aeb6; border-radius: 50%; clip-path: inset(0 0 42% 0); }
+.th-hole { position: absolute; top: 11px; left: 50%; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: var(--bg); box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.25); }
+.th-prices { margin: 0; padding: 0; list-style: none; }
+.th-prices li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; padding: 5px 0 6px; border-bottom: 2px dashed rgba(255, 255, 255, 0.35); font-size: 1.12rem; font-weight: 600; }
+.th-prices li span { flex: 1; }
+.th-prices small { display: block; font-size: 0.94rem; font-weight: 400; color: #e3f0ee; }
+.th-prices b { font-size: 1.35rem; font-weight: 900; white-space: nowrap; }
+.th-note { margin: 8px 0 10px; color: #e3f0ee; font-size: 0.94rem; line-height: 1.4; }
+.th-call { display: block; padding: 9px 14px 10px; background: #fff; color: var(--accent); border-radius: 14px; text-decoration: none; }
+.th-call-label { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 0.95rem; font-weight: 700; }
+.th-call-label .icon { width: 19px; height: 19px; color: var(--accent); }
+.th-call-num { display: block; font-size: clamp(2.05rem, 9.4vw, 2.6rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.th-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 8px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 14px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 800; }
+.th-wa .icon { flex: none; width: 21px; height: 21px; }
+.th-call:focus-visible, .th-wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.th-trust .rating { margin: -9px 0 -3px; padding: 9px 0; }
+.th-trust .badges { gap: 4px 18px; }
+.th-trust .badges li { font-size: 0.92rem; }
+.th-trust .badges a { display: inline-block; margin: -10px 0; padding: 10px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* "Locked out right now? Check these first" */
+.th-first { background: var(--bg); border-top: 1px solid var(--line); }
+.th-first h2 { margin-bottom: 18px; }
+.th-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; max-width: 720px; }
+.th-list li { padding: 12px 14px 12px 16px; border-left: 4px solid var(--accent); border-radius: 0 12px 12px 0; background: var(--panel); font-size: 1rem; line-height: 1.45; }
+.th-list li.th-urgent { border-left-color: var(--warning); }
+.th-list b { display: block; }
+@media (min-width: 900px) {
+  .th-hero { padding: 56px 0 60px; }
+  .th-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; align-items: center; }
+  .th-h1 { font-size: clamp(2.6rem, 4.4vw, 3.6rem); }
+  .th-lead { font-size: 1.2rem; max-width: 34ch; }
+  .th-tag { margin-top: 30px; }
+  .th-list { grid-template-columns: 1fr 1fr; max-width: none; }
 }
