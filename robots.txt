@@ -5,5 +5,7 @@
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
+# Tap counter and stats: not pages, nothing to show in search
+Disallow: /api/
 
 Sitemap: https://londonlocksmith24hr.co.uk/sitemap.xml
