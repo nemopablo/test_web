@@ -31,6 +31,8 @@
   var ADS_ID = 'AW-18540395911';              // Google Ads, e.g. 'AW-123456789'
   var ADS_CALL_LABEL = 'XYkgCLnmm60dEIf734hF';      // Google Ads conversion label for phone clicks
   var ADS_WHATSAPP_LABEL = 'fZsECLzmm60dEIf734hF';  // Google Ads conversion label for WhatsApp clicks
+  var PLERDY_SITE_HASH = '977eee0f7938aacfa0dfdb35f9817e6b'; // Plerdy click maps and visit recordings
+  var PLERDY_SUID = 83956;
   // ---------------------------------------------------------------
 
   var CONSENT_KEY = 'cookieConsent';
@@ -212,6 +214,20 @@
     s.async = true;
     s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID || ADS_ID);
     document.head.appendChild(s);
+
+    // Plerdy (click maps, scrolling, visit recordings): same code Plerdy gives, loaded only after consent.
+    if (PLERDY_SITE_HASH && !window.__plerdyCode) {
+      window.__plerdyCode = 1;
+      window._protocol = location.protocol === 'https:' ? 'https://' : 'http://';
+      window._site_hash_code = PLERDY_SITE_HASH;
+      window._suid = PLERDY_SUID;
+      var p = document.createElement('script');
+      p.async = true;
+      p.setAttribute('data-plerdy_code', '1');
+      p.referrerPolicy = 'strict-origin-when-cross-origin';
+      p.src = 'https://a.plerdy.com/public/js/click/main.js?v=' + Math.random();
+      document.head.appendChild(p);
+    }
   }
 
   function clearTrackingCookies() {
@@ -225,6 +241,15 @@
       });
       document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
     });
+  }
+
+  // Local storage items set by Google Ads and Plerdy (our own cookieConsent item stays).
+  function clearTrackingStorage() {
+    try {
+      Object.keys(localStorage).forEach(function (key) {
+        if (/plerdy|^_suid|^_site_hash_code|^id_page|^_gcl_/.test(key)) localStorage.removeItem(key);
+      });
+    } catch (e) {}
   }
 
   // Count taps on the call and WhatsApp buttons (only after consent).
@@ -259,6 +284,7 @@
     notice.hidden = true;
     if (wasGranted) {
       clearTrackingCookies();
+      clearTrackingStorage();
       location.reload();
     }
   });
