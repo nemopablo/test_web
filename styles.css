@@ -4,7 +4,7 @@
   --panel: #fffdf9;
   --line: #ddd6c9;
   --ink: #2a2f36;
-  --muted: #5d6470;
+  --muted: #4a505a;
   --accent: #2c6e70;
   --accent-ink: #ffffff;
   --green: #23804c;
@@ -59,11 +59,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
   padding: 15px 28px; border: 0; border-radius: var(--radius);
   font: inherit; font-weight: 800; text-decoration: none; cursor: pointer;
-  text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem;
+  font-size: 1rem;
   transition: transform 0.15s ease, filter 0.15s ease;
 }
 .btn:hover { transform: scale(1.06); filter: brightness(1.06); }
-.btn-small { padding: 9px 16px; font-size: 0.8rem; }
+.btn-small { padding: 9px 16px; font-size: 0.9rem; }
 .btn-primary { background: var(--accent); color: var(--accent-ink); }
 .btn-whatsapp { background: var(--green); color: #fff; }
 .btn-light { background: var(--accent-ink); color: var(--accent); }
@@ -152,7 +152,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   padding: 14px 0; border-bottom: 1px solid var(--line);
 }
 .price-name { font-weight: 700; }
-.price-name small { display: block; font-weight: 400; font-size: 0.92rem; color: var(--muted); margin-top: 2px; }
+.price-name small { display: block; font-weight: 400; font-size: 0.95rem; color: var(--muted); margin-top: 2px; }
 .price-value { font-weight: 800; font-size: 1.2rem; color: var(--accent); white-space: nowrap; }
 .price-note { margin: 14px 0 0; color: var(--muted); font-size: 0.95rem; }
 @media (max-width: 600px) {
@@ -256,7 +256,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
       var(--bg);
   }
   .cta-row .btn { flex: 1 1 140px; padding: 15px 14px; white-space: nowrap; }
-  body { padding-bottom: 76px; }
+  body { padding-bottom: calc(76px + var(--notice-h, 0px)); }
+  html { scroll-padding-bottom: 90px; }
   .mobile-bar {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
     display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
@@ -364,9 +365,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .slider-prev { left: 10px; }
 .slider-next { right: 10px; }
 .slider-arrow:disabled { opacity: 0; pointer-events: none; }
-.slider-dots { display: flex; justify-content: center; gap: 2px; margin: 10px 0 18px; }
+.slider-arrow::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+.slider-dot:focus-visible { outline-offset: -8px; }
+.reviews:focus-visible, .work-grid:focus-visible, .about-slides:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.slider-dots { display: flex; justify-content: center; gap: 0; margin: 0 0 8px; }
 .slider-dot {
-  position: relative; width: 24px; height: 24px; padding: 0; border: 0;
+  position: relative; width: 40px; height: 44px; padding: 0; border: 0;
   background: transparent; cursor: pointer; transition: width 0.2s ease;
 }
 .slider-dot::before {
@@ -374,7 +378,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   width: 8px; height: 8px; border-radius: 4px; background: var(--line);
   transition: width 0.2s ease, background 0.2s ease;
 }
-.slider-dot.active { width: 30px; }
+.slider-dot.active { width: 48px; }
 .slider-dot.active::before { width: 22px; background: var(--accent); }
 
 @media (max-width: 800px) {
@@ -487,7 +491,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
     font-size: 0.75rem; font-weight: 700;
   }
   .site-header.menu-open .nav-extra {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+    display: grid; grid-template-columns: 1fr; gap: 10px;
     margin-top: 6px; padding: 14px 6px 4px; border-top: 1px solid var(--line);
   }
   .site-header .nav-extra .btn { display: inline-flex; justify-content: center; padding: 13px 10px; color: #fff; }
@@ -557,7 +561,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 @media (max-width: 800px) {
   .mobile-bar .btn-text { display: flex; flex-direction: column; align-items: center; line-height: 1.15; }
   .mobile-bar .btn-num { display: block; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.03em; opacity: 0.95; }
-  .mobile-bar .btn { padding-top: 9px; padding-bottom: 9px; }
 }
 /* Phones: the hero call button shows just the number */
 @media (max-width: 600px) {
@@ -605,13 +608,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .hero .btn-text, .page-hero .btn-text { flex-direction: row; align-items: baseline; gap: 8px; }
   .hero .btn-label, .page-hero .btn-label { display: inline; }
   .hero .btn-num, .page-hero .btn-num { font-size: 1.1rem; }
-  .hero .cta-row .btn-whatsapp, .page-hero .cta-row .btn-whatsapp {
-    background: transparent; color: var(--green-text); border: 2px solid var(--green-text); padding: 11px 14px;
-  }
+  .hero .cta-row .btn-whatsapp, .page-hero .cta-row .btn-whatsapp { padding: 13px 14px; }
 }
 @media (max-width: 800px) {
   .mobile-bar { grid-template-columns: 1.7fr 1fr; }
-  .mobile-bar .btn-whatsapp { font-size: 0.85rem; letter-spacing: 0.02em; }
+  .mobile-bar .btn { font-size: 0.95rem; white-space: nowrap; }
 }
 
 /* Review cards: source mark */
@@ -662,7 +663,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
   .service-tiles li { padding: 14px; }
   .tile-icon { width: 26px; height: 26px; margin-bottom: 6px; }
   .service-tiles h3 { font-size: 0.98rem; }
-  .service-tiles p { font-size: 0.84rem; }
+  .service-tiles p { font-size: 0.95rem; }
 }
 /* Phones: footer without the repeated services list */
 @media (max-width: 600px) {
@@ -688,13 +689,15 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .th-call-label { display: flex; align-items: center; gap: 8px; color: var(--ink); font-size: 0.95rem; font-weight: 700; }
 .th-call-label .icon { width: 19px; height: 19px; color: var(--accent); }
 .th-call-num { display: block; font-size: clamp(2.05rem, 9.4vw, 2.6rem); font-weight: 900; line-height: 1.05; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.th-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 8px; padding: 8px 14px; border: 2px solid rgba(255, 255, 255, 0.6); border-radius: 14px; color: #fff; text-decoration: none; font-size: 1rem; font-weight: 800; }
+.th-wa { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; margin-top: 8px; padding: 8px 14px; border: 2px solid var(--green); border-radius: 14px; background: var(--green); box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18); color: #fff; text-decoration: none; font-size: 1rem; font-weight: 800; }
+.th-wa:hover { background: var(--green-text); border-color: var(--green-text); }
 .th-wa .icon { flex: none; width: 21px; height: 21px; }
 .th-call:focus-visible, .th-wa:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-.th-trust .rating { margin: 0 0 6px; padding: 0; }
-.th-trust .badges { gap: 4px 18px; }
-.th-trust .badges li { font-size: 0.92rem; }
-.th-trust .badges a { display: inline-block; margin: -10px 0; padding: 10px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+.th-trust .rating { display: flex; min-height: 44px; margin: -8px 0 0; padding: 0; }
+.th-trust .badges { gap: 0 18px; }
+.th-trust .badges li { padding-top: 11px; padding-bottom: 11px; font-size: 0.95rem; }
+.th-trust .badges li::before { top: calc(11px + 0.45em); }
+.th-trust .badges a { display: inline-block; margin: -11px 0; padding: 11px 0; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 /* "Locked out right now? Check these first" */
 .th-first { background: var(--bg); border-top: 1px solid var(--line); }
 .th-first h2 { margin-bottom: 18px; }
@@ -738,3 +741,25 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 
 /* About: the UKLA-trained link opens the whole "Who we are" section */
 #ukla { scroll-margin-top: 16px; }
+
+/* Cookie notice: page room while it is open, slimmer on phones (Dec 2026) */
+body { padding-bottom: var(--notice-h, 0px); }
+@media (max-width: 800px) {
+  body { padding-bottom: calc(76px + var(--notice-h, 0px)); }
+  .cookie-notice { left: 8px; right: 8px; bottom: 78px; padding: 10px 12px; gap: 8px; transition: bottom 0.3s ease; }
+  html:has(.th-call):not(.bar-on) .cookie-notice { bottom: 8px; }
+  .cookie-actions .btn { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cookie-notice { transition: none; }
+}
+
+/* Narrow phones (320px): keep the menu button a full 44px square */
+@media (max-width: 800px) {
+  .menu-toggle { flex: none; width: 44px; }
+}
+@media (max-width: 350px) {
+  .brand { gap: 8px; }
+  .brand-logo { height: 30px; }
+  .brand-name { font-size: 0.92rem; }
+}

@@ -16,7 +16,7 @@ All colours are CSS variables in `styles.css` (`:root`). Use the names, never ra
 | `--panel` | #fffdf9 | Cards, price block, review cards, chips | |
 | `--line` | #ddd6c9 | Borders and dividers only (never text) | 1.3:1 |
 | `--ink` | #2a2f36 | Headings and main text | 12.3:1 on bg |
-| `--muted` | #5d6470 | Secondary text, intros, captions | 5.0 to 5.9:1 |
+| `--muted` | #4a505a | Secondary text, intros, captions | 6.8 to 8.0:1 |
 | `--accent` | #2c6e70 | Brand teal: call buttons, links, prices, heading bars, step numbers | 5.4:1 on bg; white on it 5.9:1 |
 | `--accent-ink` | #ffffff | Text on teal | |
 | `--green` | #23804c | WhatsApp button background (white text) | white on it 4.9:1 |
@@ -41,10 +41,10 @@ Rules:
 | H2 (section) | clamp(1.7rem, 4vw, 2.4rem) | 800 | 56 by 4px teal bar underneath |
 | H3 (card) | 1.15rem; 1.05rem in steps | 700 | |
 | Lead | 1.2rem; about 1.02rem in hero on phones | 400 | muted |
-| Buttons | 0.95rem | 800 | UPPERCASE, letter spacing 0.04em |
+| Buttons | 1rem | 800 | Sentence case, no letter spacing |
 | Small print | 0.85 to 0.95rem | 400 to 600 | captions, notes, footer |
 
-Copy rules: British English, sentence case (only the first word capitalised) everywhere, headings included, except buttons and the eyebrow labels. Prices: we give a rough price on the phone (or from a WhatsApp photo) and the final price on the spot, before any work starts. Never promise an exact price by phone or photo. Phone number shown as **07900 530188**; `+44 7900 530188` only for visitors from abroad (Contact, footer). Prices: "from £70" for lockouts and lock changes. No customer or locksmith names, no invented numbers or promises.
+Copy rules: British English, sentence case (only the first word capitalised) everywhere, headings and buttons included, except the eyebrow labels. Prices: we give a rough price on the phone (or from a WhatsApp photo) and the final price on the spot, before any work starts. Never promise an exact price by phone or photo. Phone number shown as **07900 530188**; `+44 7900 530188` only for visitors from abroad (Contact, footer). Prices: "from £70" for lockouts and lock changes. No customer or locksmith names, no invented numbers or promises.
 
 ## Spacing and layout
 
@@ -64,10 +64,11 @@ Copy rules: British English, sentence case (only the first word capitalised) eve
 
 ## Components
 
-- **Key tag (Home and Contact heroes):** teal card shaped like a key tag (grey ring and a hole at the top). Inside: two price rows with dashed dividers (Lockouts from £70; Lock changes from £70, "New cylinder included"), the line "Rough price on the phone. Final price on the spot, before any work starts.", a white call block ("Call now, day or night" over the number at about 36px, teal), and an outline WhatsApp link that opens WhatsApp with a ready message. Under the tag: Google rating, then "UKLA-trained" (link to /about#ukla) and "10+ years' experience". Keep it simple: no tabs, pickers or extra choices.
+- **Key tag (Home and Contact heroes):** teal card shaped like a key tag (grey ring and a hole at the top). Inside: two price rows with dashed dividers (Lockouts from £70; Lock changes from £70, "New cylinder included"), the line "Rough price on the phone. Final price on the spot, before any work starts.", a white call block ("Call now, day or night" over the number at about 36px, teal), and a solid green WhatsApp button (same green as the sticky bar) that opens WhatsApp with a ready message. Under the tag: Google rating, then "UKLA-trained" (link to /about#ukla) and "10+ years' experience". Keep it simple: no tabs, pickers or extra choices.
 - **"Check these first" (home, after the hero):** four short safety tips in white cards with a teal left border; the first ("Someone vulnerable inside? … call 999 first") has a red (`--warning`) border.
-- **Call button (primary):** teal, white text, phone icon. On phones it is full width and shows "Call Now 07900 530188"; in the sticky bar "CALL NOW" over the number.
-- **WhatsApp button:** green with white text in the sticky bar and on desktop; on phones in the hero it is the second action, an outline in `--green-text`.
+- **Call button (primary):** teal, white text, phone icon where there is room. One label everywhere: "Call 07900 530188" (header, phone menu, sticky bar, prices, call band); only the key tag says "Call now, day or night" over the number.
+- **Three button styles only:** teal (call), green (WhatsApp), outline (quiet actions such as "Read all reviews on Google" and "Reject"); white on teal only inside teal bands. The key tag's white call block is its own element.
+- **WhatsApp button:** green with white text everywhere: sticky bar, desktop header and the key tag (there it sits under the white call block, so the call stays the main action).
 - **Sticky bar (phones):** call about 63%, WhatsApp about 37%. On pages with the key tag (Home, Contact) it is hidden while the tag's call block is on screen and slides up (0.3s; instantly with reduced motion) once that block scrolls away. On other pages it is always visible.
 - **Outline button:** transparent, `--ink` text, thin border, for quiet actions ("Read all reviews on Google").
 - **Light button:** white on teal, only inside the teal call band.
@@ -77,8 +78,8 @@ Copy rules: British English, sentence case (only the first word capitalised) eve
 - **Review cards:** stars, quote, "G" mark with "Customer review on Google". Real reviews only, no names.
 - **Area chips:** white, 6px radius. On phones a 3-column grid: the 8 main towns plus a "+15 more" tile (3 by 3), which opens the full list.
 - **Sliders** (reviews, recent jobs): arrows over the cards, dots underneath. Every card or photo row on the site is a slider.
-- **Cookie notice:** short, one sentence, Reject and Accept of equal weight; bottom-right card on desktop, above the sticky bar on phones.
-- **Focus:** 3px `--ink` outline on links and buttons. Tap targets at least 40 to 44px high on phones.
+- **Cookie notice:** short, one sentence ("Only if you accept, for website analytics and advertising."), Reject and Accept of equal weight, 44px tall on phones; bottom-right card on desktop; on phones a slim full-width card above the sticky bar (at the very bottom while the bar is hidden). While it is open the page gets extra bottom padding (`--notice-h`, set by script.js), so it never hides the footer.
+- **Focus:** 3px `--ink` outline on links, buttons, sliders and FAQ toggles. Tap targets 44px on phones (slider dots and arrows get a larger invisible touch area; the rating and "UKLA-trained" links are 44px rows). Small text on phones at least 15px.
 
 ## Imagery and icons
 

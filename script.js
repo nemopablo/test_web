@@ -270,7 +270,15 @@
   if (getConsent() === 'granted') loadTracking();
   if (!notice || !accept || !reject) return;
 
+  // While the notice is open the page gets extra room at the bottom, so it never hides the end of the page.
+  function padForNotice() {
+    document.documentElement.style.setProperty('--notice-h', notice.hidden ? '0px' : (notice.offsetHeight + 16) + 'px');
+  }
+  if ('MutationObserver' in window) new MutationObserver(padForNotice).observe(notice, { attributes: true, attributeFilter: ['hidden'] });
+  window.addEventListener('resize', padForNotice);
+
   if (!getConsent() || location.hash === '#cookie-settings') notice.hidden = false;
+  padForNotice();
 
   accept.addEventListener('click', function () {
     setConsent('granted');
