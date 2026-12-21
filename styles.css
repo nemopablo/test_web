@@ -366,6 +366,14 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 .slider-next { right: 10px; }
 .slider-arrow:disabled { opacity: 0; pointer-events: none; }
 .slider-arrow::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+/* Drawn chevron instead of the font glyph, so it sits in the exact centre on every phone font */
+.slider-arrow { padding: 0; font-size: 0; }
+.slider-arrow::before {
+  content: ""; width: 10px; height: 10px; box-sizing: border-box;
+  border-top: 2px solid currentColor; border-right: 2px solid currentColor;
+}
+.slider-next::before { transform: translateX(-3px) rotate(45deg); }
+.slider-prev::before { transform: translateX(3px) rotate(-135deg); }
 .slider-dot:focus-visible { outline-offset: -8px; }
 .reviews:focus-visible, .work-grid:focus-visible, .about-slides:focus-visible, summary:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 .slider-dots { display: flex; justify-content: center; gap: 0; margin: 0 0 8px; }
@@ -384,7 +392,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-o
 @media (max-width: 800px) {
   .reviews { align-items: flex-start; overflow-y: hidden; transition: height 0.3s ease; }
   .review { flex-basis: 100%; padding: 28px 46px; }
-  .slider-arrow { width: 36px; height: 36px; font-size: 1.7rem; }
+  .slider-arrow { width: 36px; height: 36px; }
   .slider-prev { left: 8px; }
   .slider-next { right: 8px; }
 }
